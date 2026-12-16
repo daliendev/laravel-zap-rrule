@@ -5,8 +5,8 @@
     "license": "MIT",
     "keywords": ["laravel", "scheduling", "rrule", "recurrence", "rfc5545", "laravel-zap"],
     "require": {
-        "php": ">=8.2",
-        "laraveljutsu/zap": "^1.0",
+        "php": "^8.3",
+        "laraveljutsu/zap": "^1.15.5",
         "rlanvin/php-rrule": "^2.6"
     },
     "require-dev": {
