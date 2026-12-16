@@ -4,25 +4,25 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3dbeee60f81f980036770664c50dda06",
+    "content-hash": "dc70f1194767c9e627c65e5e00524e28",
     "packages": [
         {
             "name": "laraveljutsu/zap",
-            "version": "v1.15.2",
+            "version": "v1.15.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ludoguenet/laravel-zap.git",
-                "reference": "a73670da29859f3582b36b9607cb0b58b4ed5391"
+                "reference": "bf070c9c9faf6d2a926677e382b2a7b682817abd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ludoguenet/laravel-zap/zipball/a73670da29859f3582b36b9607cb0b58b4ed5391",
-                "reference": "a73670da29859f3582b36b9607cb0b58b4ed5391",
+                "url": "https://api.github.com/repos/ludoguenet/laravel-zap/zipball/bf070c9c9faf6d2a926677e382b2a7b682817abd",
+                "reference": "bf070c9c9faf6d2a926677e382b2a7b682817abd",
                 "shasum": ""
             },
             "require": {
                 "ext-intl": "*",
-                "php": ">=8.2 <8.6"
+                "php": ">=8.3 <8.6"
             },
             "require-dev": {
                 "larastan/larastan": "^3.0",
@@ -67,9 +67,9 @@
             ],
             "support": {
                 "issues": "https://github.com/ludoguenet/laravel-zap/issues",
-                "source": "https://github.com/ludoguenet/laravel-zap/tree/v1.15.2"
+                "source": "https://github.com/ludoguenet/laravel-zap/tree/v1.15.7"
             },
-            "time": "2026-05-12T20:27:19+00:00"
+            "time": "2026-09-30T07:40:07+00:00"
         },
         {
             "name": "rlanvin/php-rrule",
@@ -10080,7 +10080,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.2"
+        "php": "^8.3"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"
