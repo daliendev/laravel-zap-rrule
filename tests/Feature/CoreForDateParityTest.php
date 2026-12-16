@@ -121,7 +121,7 @@ describe('forDate() keeps core laravel-zap behaviour', function () {
         expect($count)->toBe(2);
     });
 
-    it('casts a null frequency_config on an rrule schedule to null', function () {
+    it('casts a null frequency_config on an rrule schedule to null without deprecation', function () {
         $user = createUser();
 
         $schedule = Zap::for($user)
@@ -132,7 +132,23 @@ describe('forDate() keeps core laravel-zap behaviour', function () {
 
         Schedule::query()->whereKey($schedule->getKey())->update(['frequency_config' => null]);
 
-        expect(Schedule::find($schedule->getKey())->frequency_config)->toBeNull();
+        // Before the null guard, json_decode(null) returned null too, but
+        // emitted an E_DEPRECATED notice: assert on the notice, not only on the value.
+        $deprecations = [];
+        set_error_handler(function (int $no, string $msg) use (&$deprecations) {
+            $deprecations[] = $msg;
+
+            return true;
+        }, E_DEPRECATED);
+
+        try {
+            $config = Schedule::find($schedule->getKey())->frequency_config;
+        } finally {
+            restore_error_handler();
+        }
+
+        expect($config)->toBeNull()
+            ->and($deprecations)->toBe([]);
     });
 
 });
