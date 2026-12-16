@@ -40,7 +40,7 @@ class RRuleFrequencyConfig extends FrequencyConfig
     public function toArray(): array
     {
         return array_filter([
-            'rrule'   => $this->rrule,
+            'rrule' => $this->rrule,
             'dtstart' => $this->dtstart,
         ]);
     }

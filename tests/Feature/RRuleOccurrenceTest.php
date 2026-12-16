@@ -1,9 +1,9 @@
 <?php
 
 use Carbon\Carbon;
-use Zap\Facades\Zap;
 use Zap\Data\DailyFrequencyConfig;
 use Zap\Data\WeeklyFrequencyConfig\WeeklyFrequencyConfig;
+use Zap\Facades\Zap;
 use ZapRRule\Data\RRuleFrequencyConfig;
 use ZapRRule\Models\Schedule;
 
@@ -11,7 +11,7 @@ describe('RRule — occurrence logic', function () {
 
     it('matches correct weekdays for BYDAY', function () {
         $config = RRuleFrequencyConfig::fromArray([
-            'rrule'   => 'FREQ=WEEKLY;BYDAY=MO,WE,FR',
+            'rrule' => 'FREQ=WEEKLY;BYDAY=MO,WE,FR',
             'dtstart' => '20250101T000000',
         ]);
 
@@ -24,7 +24,7 @@ describe('RRule — occurrence logic', function () {
 
     it('matches correct days for BYMONTHDAY', function () {
         $config = RRuleFrequencyConfig::fromArray([
-            'rrule'   => 'FREQ=MONTHLY;BYMONTHDAY=1,15',
+            'rrule' => 'FREQ=MONTHLY;BYMONTHDAY=1,15',
             'dtstart' => '20250101T000000',
         ]);
 
@@ -36,7 +36,7 @@ describe('RRule — occurrence logic', function () {
 
     it('matches first Monday of month', function () {
         $config = RRuleFrequencyConfig::fromArray([
-            'rrule'   => 'FREQ=MONTHLY;BYDAY=1MO',
+            'rrule' => 'FREQ=MONTHLY;BYDAY=1MO',
             'dtstart' => '20250101T000000',
         ]);
 
@@ -47,7 +47,7 @@ describe('RRule — occurrence logic', function () {
 
     it('respects INTERVAL=2 for biweekly rules', function () {
         $config = RRuleFrequencyConfig::fromArray([
-            'rrule'   => 'FREQ=WEEKLY;INTERVAL=2;BYDAY=TU',
+            'rrule' => 'FREQ=WEEKLY;INTERVAL=2;BYDAY=TU',
             'dtstart' => '20250107T000000', // Jan 7 is a Tuesday
         ]);
 
@@ -58,7 +58,7 @@ describe('RRule — occurrence logic', function () {
 
     it('getNextRecurrence returns the next matching date', function () {
         $config = RRuleFrequencyConfig::fromArray([
-            'rrule'   => 'FREQ=WEEKLY;BYDAY=MO,FR',
+            'rrule' => 'FREQ=WEEKLY;BYDAY=MO,FR',
             'dtstart' => '20250101T000000',
         ]);
 
