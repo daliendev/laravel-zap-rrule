@@ -1,6 +1,5 @@
 <?php
 
-use Carbon\Carbon;
 use Zap\Facades\Zap;
 use ZapRRule\Data\RRuleFrequencyConfig;
 use ZapRRule\Models\Schedule;
@@ -53,7 +52,7 @@ describe('RRule — Persistence', function () {
             ->rrule('FREQ=DAILY;INTERVAL=3')
             ->save();
 
-        expect($schedule)->toBeInstanceOf(\ZapRRule\Models\Schedule::class);
+        expect($schedule)->toBeInstanceOf(Schedule::class);
     });
 
 });

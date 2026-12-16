@@ -18,9 +18,9 @@ class ScheduleBuilder extends BaseScheduleBuilder
     {
         $config = new RRuleFrequencyConfig($rrule);
 
-        Closure::bind(function () use ($rrule, $config) {
-            $this->attributes['is_recurring']     = true;
-            $this->attributes['frequency']        = 'rrule';
+        Closure::bind(function () use ($config) {
+            $this->attributes['is_recurring'] = true;
+            $this->attributes['frequency'] = 'rrule';
             $this->attributes['frequency_config'] = $config;
         }, $this, BaseScheduleBuilder::class)();
 
