@@ -89,8 +89,8 @@ Then set in `config/zap.php`:
 
 ## Requirements
 
-- PHP ≥ 8.2
-- `laraveljutsu/laravel-zap` ^1.0
+- PHP ≥ 8.3
+- `laraveljutsu/zap` ^1.15.5
 - `rlanvin/php-rrule` ^2.6 (installed automatically)
 
 ## License

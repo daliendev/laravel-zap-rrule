@@ -15,6 +15,10 @@ class RRuleAwareFrequencyConfigCast extends SafeFrequencyConfigCast
 {
     public function get(Model $model, string $key, mixed $value, array $attributes): mixed
     {
+        if ($value === null) {
+            return null;
+        }
+
         $frequency = $model->frequency;
 
         if ($frequency === 'rrule') {
