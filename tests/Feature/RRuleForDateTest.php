@@ -32,8 +32,8 @@ describe('RRule — forDate query scope', function () {
             ->rrule('FREQ=WEEKLY;BYDAY=MO,WE,FR')
             ->save();
 
-        $monday = \Carbon\Carbon::parse('2025-01-06');
-        $tuesday = \Carbon\Carbon::parse('2025-01-07');
+        $monday = Carbon::parse('2025-01-06');
+        $tuesday = Carbon::parse('2025-01-07');
 
         $onMonday = Schedule::forDate($monday)
             ->get()
